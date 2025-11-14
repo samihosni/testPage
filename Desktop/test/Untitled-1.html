@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bistro Elegante | Digital Menu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #8B4513;
+            --secondary: #D2691E;
+            --accent: #CD853F;
+            --light: #F5F5DC;
+            --dark: #333;
+            --text: #2c2c2c;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 50%;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .menu-categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .category-btn {
+            padding: 12px 25px;
+            background: white;
+            border: 2px solid var(--accent);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+        
+        .category-btn:hover, .category-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .menu-section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            display: none;
+        }
+        
+        .menu-section.active {
+            display: block;
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent);
+        }
+        
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .menu-item {
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .item-name {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+        
+        .item-price {
+            color: var(--secondary);
+            font-weight: 700;
+        }
+        
+        .item-description {
+            color: #666;
+            font-size: 0.95rem;
+        }
+        
+        .footer-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: space-between;
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 40px;
+        }
+        
+        .contact-info, .hours {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .contact-info h3, .hours h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .menu-categories {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .category-btn {
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+            </div>
+            <h1>Bistro Elegante</h1>
+            <p class="subtitle">Scan the QR code to view our digital menu</p>
+        </header>
+        
+        <div class="menu-categories">
+            <button class="category-btn active" data-category="appetizers">Appetizers</button>
+            <button class="category-btn" data-category="mains">Main Courses</button>
+            <button class="category-btn" data-category="desserts">Desserts</button>
+            <button class="category-btn" data-category="drinks">Drinks</button>
+        </div>
+        
+        <div class="menu-section active" id="appetizers">
+            <h2><i class="fas fa-leaf"></i> Appetizers</h2>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-name">Bruschetta</span>
+                        <span class="item-price">$8.99</span>
+                    </div>
+                    <p class="item-description">Toasted bread topped with tomatoes, garlic, and fresh basil</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-name">Calamari</span>
+                        <span class="item-price">$12.99</span>
+                    </div>
+                    <p class="item-description">Crispy fried squid served with marinara sauce</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-name">Caprese Salad</span>
+                        <span class="item-price">$10.99</span>
+                    </div>
+                    <p class="item-description">Fresh mozzarella, tomatoes, and basil with balsamic glaze</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="menu-section" id="mains">
+            <h2><i class="fas fa-drumstick-bite"></i> Main Courses</h2>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-name">Grilled Salmon</span>
+                        <span class="item-price">$24.99</span>
+                    </div>
+                    <p class="item-description">Atlantic salmon with lemon butter sauce and seasonal vegetables</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-name">Filet Mignon</span>
+                        <span class="item-price">$32.99</span>
+                    </div>
+                    <p class="item-description">8oz tender beef with red wine reduction and mashed potatoes</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-name">Mushroom Risotto</span>
+                        <span class="item-price">$18.99</span>
+                    </div>
+                    <p class="item-description">Creamy arborio rice with wild mushrooms and parmesan</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="menu-section" id="desserts">
+            <h2><i class="fas fa-ice-cream"></i> Desserts</h2>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-name">Tiramisu</span>
+                        <span class="item-price">$8.99</span>
+                    </div>
+                    <p class="item-description">Classic Italian dessert with coffee-soaked ladyfingers</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-name">Chocolate Lava Cake</span>
+                        <span class="item-price">$9.99</span>
+                    </div>
+                    <p class="item-description">Warm chocolate cake with molten center and vanilla ice cream</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="menu-section" id="drinks">
+            <h2><i class="fas fa-glass-cheers"></i> Drinks</h2>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-name">House Wine</span>
+                        <span class="item-price">$7.99</span>
+                    </div>
+                    <p class="item-description">Glass of our selected red or white house wine</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-name">Craft Beer</span>
+                        <span class="item-price">$6.99</span>
+                    </div>
+                    <p class="item-description">Selection of local craft beers</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-name">Fresh Lemonade</span>
+                        <span class="item-price">$4.99</span>
+                    </div>
+                    <p class="item-description">Homemade lemonade with mint</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-info">
+            <div class="contact-info">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Restaurant Street, City</p>
+                <p><i class="fas fa-phone"></i> (555) 123-4567</p>
+                <p><i class="fas fa-envelope"></i> info@bistroelegante.com</p>
+            </div>
+            
+            <div class="hours">
+                <h3>Opening Hours</h3>
+                <p>Monday - Thursday: 11am - 10pm</p>
+                <p>Friday - Saturday: 11am - 11pm</p>
+                <p>Sunday: 11am - 9pm</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Bistro Elegante &copy; 2023 | Digital Menu</p>
+        </footer>
+    </div>
+
+    <script>
+        // Category switching functionality
+        document.querySelectorAll('.category-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                document.querySelectorAll('.category-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                // Hide all menu sections
+                document.querySelectorAll('.menu-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Show selected menu section
+                const category = button.getAttribute('data-category');
+                document.getElementById(category).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
